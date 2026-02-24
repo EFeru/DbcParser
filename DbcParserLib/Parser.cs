@@ -2,6 +2,7 @@ using System.IO;
 using System.Collections.Generic;
 using DbcParserLib.Parsers;
 using DbcParserLib.Observers;
+using System.Text;
 
 namespace DbcParserLib
 {
@@ -44,10 +45,26 @@ namespace DbcParserLib
                 return ParseFromStream(fileStream);
             }
         }
+        
+        public static Dbc ParseFromPath(string dbcPath, Encoding encoding)
+        {
+            using (var fileStream = new FileStream(dbcPath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+            {
+                return ParseFromStream(fileStream, encoding);
+            }
+        }
 
         public static Dbc ParseFromStream(Stream dbcStream)
         {
-            using(var reader = new StreamReader(dbcStream))
+            using (var reader = new StreamReader(dbcStream))
+            {
+                return ParseFromReader(reader);
+            }
+        }
+
+        public static Dbc ParseFromStream(Stream dbcStream, Encoding encoding)
+        {
+            using (var reader = new StreamReader(dbcStream, encoding))
             {
                 return ParseFromReader(reader);
             }
