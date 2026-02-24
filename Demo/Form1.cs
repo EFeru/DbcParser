@@ -3,6 +3,7 @@ using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Reflection;
+using System.Text;
 using System.Windows.Forms;
 using DbcParserLib;
 using DbcParserLib.Observers;
@@ -27,6 +28,8 @@ namespace Demo
         public Form1()
         {
             InitializeComponent();
+            //Needed to support encodings other than UTF8 (e.g. GB18030), which can be the case for some dbc files, especially those from Chinese manufacturers
+            //Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);   
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -73,8 +76,11 @@ namespace Demo
                 // Comment this line to remove parsing failure management (errors will be silent)
                 // You can provide your own IParseObserver implementation to customize parsing failure management
                 Parser.SetParsingFailuresObserver(m_failureObserver);
-                
+
                 var dbc = Parser.ParseFromPath(filePath);
+                // Comment the line above and uncomment the lines below to specify encoding (if needed, default is UTF8)
+                // var enc = Encoding.GetEncoding("GB18030");  
+                // var dbc = Parser.ParseFromPath(filePath, enc); 
                 ShowErrors();
 
                 textBoxPath.Text = filePath;

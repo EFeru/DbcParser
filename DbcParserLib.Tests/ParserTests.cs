@@ -1,14 +1,16 @@
+using DbcParserLib.Model;
+using NUnit.Framework;
 using System;
 using System.Collections.Generic;
-using NUnit.Framework;
 using System.Linq;
-using DbcParserLib.Model;
+using System.Text;
 
 namespace DbcParserLib.Tests
 {
     public class ParserTests
     {
         private const string MainDbcFilePath = @"..\..\..\..\DbcFiles\tesla_can.dbc";
+        private const string CnDbcFilePath = @"..\..\..\..\DbcFiles\cn_test.dbc";
 
         [Test]
         public void SimpleParseFileTest()
@@ -22,6 +24,24 @@ namespace DbcParserLib.Tests
                 Assert.That(dbc.Nodes.Count(), Is.EqualTo(15));
             });
         }
+
+        [Test]
+        public void SimpleParseFileWithEncodingTest()
+        {
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+            var enc = System.Text.Encoding.GetEncoding("GB18030");  
+            var dbc = Parser.ParseFromPath(CnDbcFilePath, enc); 
+            foreach (var message in dbc.Messages)
+            {
+                foreach (var signal in message.Signals)
+                {
+                    Assert.That(signal.Comment, Is.EqualTo("0x101Ð£ÑéÂë"));
+                    break;
+                }
+                break;
+            }
+        }
+
         [Test]
         public void ParseMessageWithStartBitGreaterThan255Test()
         {
