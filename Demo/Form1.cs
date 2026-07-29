@@ -73,7 +73,7 @@ namespace Demo
                 // Comment this line to remove parsing failure management (errors will be silent)
                 // You can provide your own IParseObserver implementation to customize parsing failure management
                 Parser.SetParsingFailuresObserver(m_failureObserver);
-                
+
                 var dbc = Parser.ParseFromPath(filePath);
                 ShowErrors();
 
@@ -82,6 +82,7 @@ namespace Demo
             }
             catch (Exception ex)
             {
+
                 MessageBox.Show($"Failed to read dbc file!\n\n{ex}", "Error!", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
@@ -92,8 +93,9 @@ namespace Demo
             var errors = m_failureObserver.GetErrorList();
             if (errors.Count > 0)
             {
-                MessageBox.Show(string.Join(Environment.NewLine, errors), "Parsing failures!", MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+
+                richTextBoxLog.Clear();
+                richTextBoxLog.AppendText(string.Join(Environment.NewLine, errors));
             }
         }
 
@@ -178,10 +180,9 @@ namespace Demo
 
         static void SetDoubleBuffer(Control dgv, bool DoubleBuffered)
         {
-            typeof(Control).InvokeMember("DoubleBuffered", 
-                BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.SetProperty, 
+            typeof(Control).InvokeMember("DoubleBuffered",
+                BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.SetProperty,
                 null, dgv, new object[] { DoubleBuffered });
         }
-
     }
 }

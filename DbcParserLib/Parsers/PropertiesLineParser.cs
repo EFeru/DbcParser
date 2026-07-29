@@ -17,7 +17,7 @@ namespace DbcParserLib.Parsers
         private const string SignalNameGroup = "SignalName";
         private const string PropertiesLineStarter = "BA_ ";
 
-        private readonly string m_propertyParsingRegex = $@"BA_\s+""(?<{AttributeNameGroup}>[a-zA-Z_][\w]*)""(?:\s+(?:(?<{IsNodeEnvGroup}>BU_|EV_)\s+(?<{NodeEnvNameGroup}>[a-zA-Z_][\w]*))|\s+" +
+        private readonly string m_propertyParsingRegex = $@"BA_\s+""(?<{AttributeNameGroup}>[a-zA-Z_][\w\-]*)""(?:\s+(?:(?<{IsNodeEnvGroup}>BU_|EV_)\s+(?<{NodeEnvNameGroup}>[a-zA-Z_][\w]*))|\s+" +
                                                          $@"(?:(?<{IsMessageGroup}>BO_)\s+(?<{MessageIdGroup}>\d+))|\s+(?:(?<{IsSignalGroup}>SG_)\s+(?<{MessageSignalIdGroup}>\d+)\s+" +
                                                          $@"(?<{SignalNameGroup}>[a-zA-Z_][\w]*)))?\s+(?<{AttributeValueGroup}>-?\d+|[\d\+\-eE.]+|""[^""]*"");";
         private readonly IParseFailureObserver m_observer;

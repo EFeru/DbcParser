@@ -29,117 +29,142 @@ namespace Demo
         /// </summary>
         private void InitializeComponent()
         {
-            this.buttonLoadDbc = new System.Windows.Forms.Button();
-            this.textBoxPath = new System.Windows.Forms.TextBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.textBoxNodes = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.dataGridViewMsg = new System.Windows.Forms.DataGridView();
-            this.label3 = new System.Windows.Forms.Label();
-            this.dataGridViewSig = new System.Windows.Forms.DataGridView();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewMsg)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewSig)).BeginInit();
-            this.SuspendLayout();
+            buttonLoadDbc = new System.Windows.Forms.Button();
+            textBoxPath = new System.Windows.Forms.TextBox();
+            label1 = new System.Windows.Forms.Label();
+            textBoxNodes = new System.Windows.Forms.TextBox();
+            label2 = new System.Windows.Forms.Label();
+            dataGridViewMsg = new System.Windows.Forms.DataGridView();
+            label3 = new System.Windows.Forms.Label();
+            dataGridViewSig = new System.Windows.Forms.DataGridView();
+            richTextBoxLog = new System.Windows.Forms.RichTextBox();
+            label4 = new System.Windows.Forms.Label();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewMsg).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewSig).BeginInit();
+            SuspendLayout();
             // 
             // buttonLoadDbc
             // 
-            this.buttonLoadDbc.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonLoadDbc.Location = new System.Drawing.Point(760, 20);
-            this.buttonLoadDbc.Name = "buttonLoadDbc";
-            this.buttonLoadDbc.Size = new System.Drawing.Size(113, 25);
-            this.buttonLoadDbc.TabIndex = 0;
-            this.buttonLoadDbc.Text = "Load DBC";
-            this.buttonLoadDbc.UseVisualStyleBackColor = true;
-            this.buttonLoadDbc.Click += new System.EventHandler(this.buttonLoadDbc_Click);
+            buttonLoadDbc.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            buttonLoadDbc.Location = new System.Drawing.Point(869, 27);
+            buttonLoadDbc.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            buttonLoadDbc.Name = "buttonLoadDbc";
+            buttonLoadDbc.Size = new System.Drawing.Size(129, 33);
+            buttonLoadDbc.TabIndex = 0;
+            buttonLoadDbc.Text = "Load DBC";
+            buttonLoadDbc.UseVisualStyleBackColor = true;
+            buttonLoadDbc.Click += buttonLoadDbc_Click;
             // 
             // textBoxPath
             // 
-            this.textBoxPath.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.textBoxPath.Location = new System.Drawing.Point(12, 21);
-            this.textBoxPath.Name = "textBoxPath";
-            this.textBoxPath.Size = new System.Drawing.Size(740, 23);
-            this.textBoxPath.TabIndex = 1;
+            textBoxPath.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            textBoxPath.Location = new System.Drawing.Point(14, 28);
+            textBoxPath.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            textBoxPath.Name = "textBoxPath";
+            textBoxPath.Size = new System.Drawing.Size(845, 27);
+            textBoxPath.TabIndex = 1;
             // 
             // label1
             // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(11, 56);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(44, 15);
-            this.label1.TabIndex = 3;
-            this.label1.Text = "Nodes:";
+            label1.AutoSize = true;
+            label1.Location = new System.Drawing.Point(13, 75);
+            label1.Name = "label1";
+            label1.Size = new System.Drawing.Size(55, 20);
+            label1.TabIndex = 3;
+            label1.Text = "Nodes:";
             // 
             // textBoxNodes
             // 
-            this.textBoxNodes.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.textBoxNodes.Location = new System.Drawing.Point(11, 74);
-            this.textBoxNodes.Name = "textBoxNodes";
-            this.textBoxNodes.Size = new System.Drawing.Size(861, 23);
-            this.textBoxNodes.TabIndex = 4;
+            textBoxNodes.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            textBoxNodes.Location = new System.Drawing.Point(13, 99);
+            textBoxNodes.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            textBoxNodes.Name = "textBoxNodes";
+            textBoxNodes.Size = new System.Drawing.Size(983, 27);
+            textBoxNodes.TabIndex = 4;
             // 
             // label2
             // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(11, 109);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(61, 15);
-            this.label2.TabIndex = 5;
-            this.label2.Text = "Messages:";
+            label2.AutoSize = true;
+            label2.Location = new System.Drawing.Point(13, 145);
+            label2.Name = "label2";
+            label2.Size = new System.Drawing.Size(76, 20);
+            label2.TabIndex = 5;
+            label2.Text = "Messages:";
             // 
             // dataGridViewMsg
             // 
-            this.dataGridViewMsg.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.dataGridViewMsg.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewMsg.Location = new System.Drawing.Point(11, 128);
-            this.dataGridViewMsg.Name = "dataGridViewMsg";
-            this.dataGridViewMsg.RowTemplate.Height = 25;
-            this.dataGridViewMsg.Size = new System.Drawing.Size(861, 126);
-            this.dataGridViewMsg.TabIndex = 6;
+            dataGridViewMsg.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            dataGridViewMsg.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewMsg.Location = new System.Drawing.Point(13, 171);
+            dataGridViewMsg.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            dataGridViewMsg.Name = "dataGridViewMsg";
+            dataGridViewMsg.RowHeadersWidth = 51;
+            dataGridViewMsg.RowTemplate.Height = 25;
+            dataGridViewMsg.Size = new System.Drawing.Size(984, 168);
+            dataGridViewMsg.TabIndex = 6;
             // 
             // label3
             // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(11, 274);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(47, 15);
-            this.label3.TabIndex = 7;
-            this.label3.Text = "Signals:";
+            label3.AutoSize = true;
+            label3.Location = new System.Drawing.Point(13, 348);
+            label3.Name = "label3";
+            label3.Size = new System.Drawing.Size(59, 20);
+            label3.TabIndex = 7;
+            label3.Text = "Signals:";
             // 
             // dataGridViewSig
             // 
-            this.dataGridViewSig.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.dataGridViewSig.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewSig.Location = new System.Drawing.Point(11, 292);
-            this.dataGridViewSig.Name = "dataGridViewSig";
-            this.dataGridViewSig.RowTemplate.Height = 25;
-            this.dataGridViewSig.Size = new System.Drawing.Size(861, 307);
-            this.dataGridViewSig.TabIndex = 8;
+            dataGridViewSig.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            dataGridViewSig.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewSig.Location = new System.Drawing.Point(13, 372);
+            dataGridViewSig.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            dataGridViewSig.Name = "dataGridViewSig";
+            dataGridViewSig.RowHeadersWidth = 51;
+            dataGridViewSig.RowTemplate.Height = 25;
+            dataGridViewSig.Size = new System.Drawing.Size(984, 391);
+            dataGridViewSig.TabIndex = 8;
+            // 
+            // richTextBoxLog
+            // 
+            richTextBoxLog.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            richTextBoxLog.Location = new System.Drawing.Point(12, 805);
+            richTextBoxLog.Name = "richTextBoxLog";
+            richTextBoxLog.Size = new System.Drawing.Size(982, 153);
+            richTextBoxLog.TabIndex = 10;
+            richTextBoxLog.Text = "";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new System.Drawing.Point(15, 782);
+            label4.Name = "labelLog";
+            label4.Size = new System.Drawing.Size(37, 20);
+            label4.TabIndex = 11;
+            label4.Text = "Log:";
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(884, 611);
-            this.Controls.Add(this.dataGridViewSig);
-            this.Controls.Add(this.label3);
-            this.Controls.Add(this.dataGridViewMsg);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.textBoxNodes);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.textBoxPath);
-            this.Controls.Add(this.buttonLoadDbc);
-            this.Name = "Form1";
-            this.Text = "Form1";
-            this.Load += new System.EventHandler(this.Form1_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewMsg)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridViewSig)).EndInit();
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            ClientSize = new System.Drawing.Size(1010, 971);
+            Controls.Add(label4);
+            Controls.Add(richTextBoxLog);
+            Controls.Add(dataGridViewSig);
+            Controls.Add(label3);
+            Controls.Add(dataGridViewMsg);
+            Controls.Add(label2);
+            Controls.Add(textBoxNodes);
+            Controls.Add(label1);
+            Controls.Add(textBoxPath);
+            Controls.Add(buttonLoadDbc);
+            Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            Name = "Form1";
+            Text = "Form1";
+            Load += Form1_Load;
+            ((System.ComponentModel.ISupportInitialize)dataGridViewMsg).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewSig).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
 
         }
 
@@ -153,6 +178,8 @@ namespace Demo
         private System.Windows.Forms.DataGridView dataGridViewMsg;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.DataGridView dataGridViewSig;
+        private System.Windows.Forms.RichTextBox richTextBoxLog;
+        private System.Windows.Forms.Label label4;
     }
 }
 
