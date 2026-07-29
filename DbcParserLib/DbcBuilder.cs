@@ -11,13 +11,6 @@ namespace DbcParserLib
         public IReadOnlyDictionary<int, string> ValueTableMap { get; set; }
     }
 
-    internal class RelationCustomPropertyDefinition
-    {
-        public RelationObjectType RelationType { get; set; }
-
-        public CustomPropertyDefinition Property { get; set; }
-    }
-
     internal class DbcBuilder : IDbcBuilder
     {
         private readonly IParseFailureObserver m_observer;
@@ -39,7 +32,9 @@ namespace DbcParserLib
             
         };
 
-        private readonly IList<RelationCustomPropertyDefinition> m_relationCustomProperties =  new List<RelationCustomPropertyDefinition>();
+        private readonly IList<RelationCustomPropertyDefinition> m_relationCustomProperties = new List<RelationCustomPropertyDefinition>();
+
+        private readonly IList<RelationCustomPropertyValue> m_relationCustomPropertyValues = new List<RelationCustomPropertyValue>();
 
 
         private Message m_currentMessage;
@@ -365,22 +360,49 @@ namespace DbcParserLib
                 return;
             }
 
-            m_relationCustomProperties.Add(
-                new RelationCustomPropertyDefinition
-                {
-                    RelationType = relationType,
-                    Property = property
-                });
+            m_relationCustomProperties.Add(   new RelationCustomPropertyDefinition(relationType, property));
         }
 
         public void AddRelationCustomPropertyDefaultValue(string propertyName, string value, bool isNumeric)
         {
-            //TODO: Needs Implementation
+            //TODO: Need Tests
+            var property = m_relationCustomProperties
+                .FirstOrDefault(x =>
+                x.Property.Name == propertyName);
+
+            if (property == null)
+            {
+                m_observer.PropertyNameNotFound(propertyName);
+                return;
+            }
+
+            property.Property.SetCustomPropertyDefaultValue(
+                value,
+                isNumeric);
         }
 
         public void AddRelationCustomPropertyValue(string propertyName, string relationType, string nodeName, uint messageId, string signalName, string value)
         {
-            //TODO: Needs Implementation
+            //TODO: Need Tests
+            var propertyExists = m_relationCustomProperties.Any(x =>
+            x.Property.Name == propertyName);
+
+
+            if (!propertyExists)
+            {
+                m_observer.PropertyNameNotFound(propertyName);
+                return;
+            }
+
+            //TODO: Better Enum parsing
+            m_relationCustomPropertyValues.Add(
+                new RelationCustomPropertyValue(
+                    propertyName,
+                   (RelationObjectType)Enum.Parse(typeof(RelationObjectType), relationType),
+                    nodeName,
+                    messageId,
+                    signalName,
+                    value));
         }
 
 
@@ -521,7 +543,14 @@ namespace DbcParserLib
             //}
             //return new Dbc(nodes, messages, environmentVariables);
 
-            return new Dbc(m_nodes.ToArray(), m_messages.Values.ToArray(), m_environmentVariables.Values.ToArray(), m_globalCustomProperties.Values);
+            return new Dbc(
+                m_nodes.ToArray(), 
+                m_messages.Values.ToArray(), 
+                m_environmentVariables.Values.ToArray(), 
+                m_globalCustomProperties.Values,
+                new VectorExtensions(
+        m_relationCustomProperties,
+        m_relationCustomPropertyValues));
         }
 
 

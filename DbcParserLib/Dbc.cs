@@ -13,13 +13,17 @@ namespace DbcParserLib
         public IEnumerable<EnvironmentVariable> EnvironmentVariables { get; }
         public IEnumerable<CustomProperty> GlobalProperties { get; }
 
+        public VectorExtensions VectorExtensions { get; }
+
         public Dbc(IEnumerable<Node> nodes, IEnumerable<Message> messages, IEnumerable<EnvironmentVariable> environmentVariables,
-            IEnumerable<CustomProperty> globalProperties)
+            IEnumerable<CustomProperty> globalProperties, VectorExtensions vectorExtensions = null)
         {
             Nodes = nodes;
             Messages = messages;
             EnvironmentVariables = environmentVariables;
             GlobalProperties = globalProperties;
+            //TODO: Null Reference check
+            VectorExtensions = vectorExtensions;
         }
     }
 }
