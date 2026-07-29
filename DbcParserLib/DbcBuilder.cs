@@ -352,6 +352,32 @@ namespace DbcParserLib
         {
             // ToDo: Define what to do with the data
         }
+        public void AddRelationCustomProperty(RelationObjectType relationType, CustomPropertyDefinition property)
+        {
+            var existing = m_relationCustomProperties
+                .FirstOrDefault(x =>
+                    x.RelationType == relationType &&
+                    x.Property.Name == property.Name);
+
+            if (existing != null)
+            {
+                m_observer.DuplicatedProperty(property.Name);
+                return;
+            }
+
+            m_relationCustomProperties.Add(
+                new RelationCustomPropertyDefinition
+                {
+                    RelationType = relationType,
+                    Property = property
+                });
+        }
+
+        public void AddRelationCustomPropertyDefaultValue(string propertyName, string value, bool isNumeric)
+        {
+            //TODO: Needs Implementation
+        }
+
 
         private bool TryGetValueMessageSignal(uint messageId, string signalName, out Signal signal)
         {
@@ -491,29 +517,6 @@ namespace DbcParserLib
             //return new Dbc(nodes, messages, environmentVariables);
 
             return new Dbc(m_nodes.ToArray(), m_messages.Values.ToArray(), m_environmentVariables.Values.ToArray(), m_globalCustomProperties.Values);
-        }
-
-        public void AddRelationCustomProperty(
-            RelationObjectType relationType,
-            CustomPropertyDefinition property)
-        {
-            var existing = m_relationCustomProperties
-                .FirstOrDefault(x =>
-                    x.RelationType == relationType &&
-                    x.Property.Name == property.Name);
-
-            if (existing != null)
-            {
-                m_observer.DuplicatedProperty(property.Name);
-                return;
-            }
-
-            m_relationCustomProperties.Add(
-                new RelationCustomPropertyDefinition
-                {
-                    RelationType = relationType,
-                    Property = property
-                });
         }
     }
 

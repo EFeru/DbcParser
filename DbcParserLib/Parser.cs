@@ -1,7 +1,8 @@
-using System.IO;
-using System.Collections.Generic;
-using DbcParserLib.Parsers;
 using DbcParserLib.Observers;
+using DbcParserLib.Parsers;
+using System;
+using System.Collections.Generic;
+using System.IO;
 
 namespace DbcParserLib
 {
@@ -23,6 +24,7 @@ namespace DbcParserLib
                 new ValueTableDefinitionLineParser(m_parseObserver),
                 new ValueTableLineParser(m_parseObserver),
                 new PropertiesRelationDefinitionLineParser(m_parseObserver),
+                new PropertiesRelationDefaultLineParser(m_parseObserver),
                 new PropertiesDefinitionLineParser(m_parseObserver),
                 new PropertiesLineParser(m_parseObserver),
                 new EnvironmentVariableLineParser(m_parseObserver),
