@@ -11,6 +11,13 @@ namespace DbcParserLib
         public IReadOnlyDictionary<int, string> ValueTableMap { get; set; }
     }
 
+    internal class RelationCustomPropertyDefinition
+    {
+        public RelationObjectType RelationType { get; set; }
+
+        public CustomPropertyDefinition Property { get; set; }
+    }
+
     internal class DbcBuilder : IDbcBuilder
     {
         private readonly IParseFailureObserver m_observer;
@@ -29,7 +36,11 @@ namespace DbcParserLib
             {CustomPropertyObjectType.Signal, new Dictionary<string, CustomPropertyDefinition>()},
             {CustomPropertyObjectType.Environment, new Dictionary<string, CustomPropertyDefinition>()},
             {CustomPropertyObjectType.Global, new Dictionary<string, CustomPropertyDefinition>()},
+            
         };
+
+        private readonly IList<RelationCustomPropertyDefinition> m_relationCustomProperties =  new List<RelationCustomPropertyDefinition>();
+
 
         private Message m_currentMessage;
 
@@ -480,6 +491,29 @@ namespace DbcParserLib
             //return new Dbc(nodes, messages, environmentVariables);
 
             return new Dbc(m_nodes.ToArray(), m_messages.Values.ToArray(), m_environmentVariables.Values.ToArray(), m_globalCustomProperties.Values);
+        }
+
+        public void AddRelationCustomProperty(
+            RelationObjectType relationType,
+            CustomPropertyDefinition property)
+        {
+            var existing = m_relationCustomProperties
+                .FirstOrDefault(x =>
+                    x.RelationType == relationType &&
+                    x.Property.Name == property.Name);
+
+            if (existing != null)
+            {
+                m_observer.DuplicatedProperty(property.Name);
+                return;
+            }
+
+            m_relationCustomProperties.Add(
+                new RelationCustomPropertyDefinition
+                {
+                    RelationType = relationType,
+                    Property = property
+                });
         }
     }
 

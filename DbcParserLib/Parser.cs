@@ -22,6 +22,7 @@ namespace DbcParserLib
                 new SignalValueTypeLineParser(m_parseObserver),
                 new ValueTableDefinitionLineParser(m_parseObserver),
                 new ValueTableLineParser(m_parseObserver),
+                new PropertiesRelationDefinitionLineParser(m_parseObserver),
                 new PropertiesDefinitionLineParser(m_parseObserver),
                 new PropertiesLineParser(m_parseObserver),
                 new EnvironmentVariableLineParser(m_parseObserver),
