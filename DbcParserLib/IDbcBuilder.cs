@@ -32,5 +32,11 @@ namespace DbcParserLib
         void AddSignalExtendedMultiplexingInfo(uint messageId, string signalName, string multiplexorSignal, List<Tuple<uint, uint>> multiplexorRanges);
         void AddRelationCustomProperty(RelationObjectType relationType, CustomPropertyDefinition property);
         void AddRelationCustomPropertyDefaultValue( string propertyName,string value, bool isNumeric);
+
+        void AddRelationCustomPropertyValue(string propertyName,string relationType,
+        string nodeName,
+        uint messageId,
+        string signalName,
+        string value);
     }
 }

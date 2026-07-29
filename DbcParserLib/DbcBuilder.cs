@@ -378,6 +378,11 @@ namespace DbcParserLib
             //TODO: Needs Implementation
         }
 
+        public void AddRelationCustomPropertyValue(string propertyName, string relationType, string nodeName, uint messageId, string signalName, string value)
+        {
+            //TODO: Needs Implementation
+        }
+
 
         private bool TryGetValueMessageSignal(uint messageId, string signalName, out Signal signal)
         {
@@ -518,6 +523,8 @@ namespace DbcParserLib
 
             return new Dbc(m_nodes.ToArray(), m_messages.Values.ToArray(), m_environmentVariables.Values.ToArray(), m_globalCustomProperties.Values);
         }
+
+
     }
 
 internal class NodeEqualityComparer : IEqualityComparer<Node>
