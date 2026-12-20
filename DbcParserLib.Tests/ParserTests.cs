@@ -369,6 +369,37 @@ BA_ ""EnumAttributeName"" SG_ 1043 COUNTER_ALT ""ThirdVal""; ";
             });
         }
 
+        [TestCase(0)]
+        [TestCase(1)]
+        [TestCase(2)]
+        public void SignalAttributeDefaultsAreIndependentOfMessageAttributes(int messageAttributeCount)
+        {
+            var messageAttributes = Enumerable.Range(1, messageAttributeCount)
+                .Select(i => $@"BA_DEF_ BO_ ""Attribute{i}"" INT 0 10;");
+            var dbcString = $@"
+BO_ 2364540158 Engine: 8 ECU
+ SG_ EngineSpeed : 0|16@1+ (1,0) [0|65535] ""rpm"" ECU
+ SG_ Torque : 16|8@1+ (1,0) [0|255] ""Nm"" ECU
+
+{string.Join(Environment.NewLine, messageAttributes)}
+BA_DEF_ SG_ ""SPN"" INT 0 524287;
+BA_DEF_DEF_ ""SPN"" 100;
+BA_ ""SPN"" SG_ 2364540158 EngineSpeed 190;";
+
+            var message = Parser.Parse(dbcString).Messages.Single();
+            var speed = message.Signals.Single(s => s.Name == "EngineSpeed");
+            var torque = message.Signals.Single(s => s.Name == "Torque");
+
+            Assert.That(speed.CustomProperties, Does.ContainKey("SPN"));
+            Assert.That(torque.CustomProperties, Does.ContainKey("SPN"));
+            Assert.Multiple(() =>
+            {
+                Assert.That(message.CustomProperties, Has.Count.EqualTo(messageAttributeCount));
+                Assert.That(speed.CustomProperties["SPN"].IntegerCustomProperty.Value, Is.EqualTo(190));
+                Assert.That(torque.CustomProperties["SPN"].IntegerCustomProperty.Value, Is.EqualTo(100));
+            });
+        }
+
         [Test]
         public void EnvironmentVariableTest()
         {

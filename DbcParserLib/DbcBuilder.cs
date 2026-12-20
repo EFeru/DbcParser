@@ -413,11 +413,11 @@ namespace DbcParserLib
         private void FillMessagesNotSetCustomPropertyWithDefault()
         {
             var messageCustomProperties = m_customProperties[CustomPropertyObjectType.Message];
-            foreach (var customProperty in messageCustomProperties)
+            foreach (var message in m_messages.Values)
             {
-                foreach (var message in m_messages.Values)
+                FillSignalsNotSetCustomPropertyWithDefault(message.ID);
+                foreach (var customProperty in messageCustomProperties)
                 {
-                    FillSignalsNotSetCustomPropertyWithDefault(message.ID);
                     if (!message.CustomProperties.TryGetValue(customProperty.Key, out _))
                     {
                         message.CustomProperties[customProperty.Key] = new CustomProperty(customProperty.Value);
