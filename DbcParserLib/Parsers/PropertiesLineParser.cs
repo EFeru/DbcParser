@@ -40,9 +40,9 @@ namespace DbcParserLib.Parsers
                 var isNumeric = !match.Groups[AttributeValueGroup].Value.StartsWith(Helpers.DoubleQuotes);
                 var stringValue = match.Groups[AttributeValueGroup].Value.Replace(Helpers.DoubleQuotes, string.Empty);
 
-                if (match.Groups[IsNodeEnvGroup].Value.Equals(string.Empty) == false)
+                if (match.Groups[IsNodeEnvGroup].Value.Equals("BU_"))
                     builder.AddNodeCustomProperty(match.Groups[AttributeNameGroup].Value, match.Groups[NodeEnvNameGroup].Value, stringValue, isNumeric);
-                else if (match.Groups[IsNodeEnvGroup].Value.Equals(string.Empty) == false)
+                else if (match.Groups[IsNodeEnvGroup].Value.Equals("EV_"))
                     builder.AddEnvironmentVariableCustomProperty(match.Groups[AttributeNameGroup].Value, match.Groups[NodeEnvNameGroup].Value, stringValue, isNumeric);
                 else if (match.Groups[IsMessageGroup].Value.Equals(string.Empty) == false)
                     builder.AddMessageCustomProperty(match.Groups[AttributeNameGroup].Value, uint.Parse(match.Groups[MessageIdGroup].Value, CultureInfo.InvariantCulture), stringValue, isNumeric);

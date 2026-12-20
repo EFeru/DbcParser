@@ -96,6 +96,21 @@ namespace DbcParserLib.Tests
         }
 
         [Test]
+        public void EnvironmentVariableAttributeReportsUnknownVariable()
+        {
+            var observer = m_repository.Create<IParseFailureObserver>();
+            var nextLineProvider = m_repository.Create<INextLineProvider>();
+            var builder = new DbcBuilder(observer.Object);
+            observer.Setup(o => o.EnvironmentVariableNameNotFound("Speed"));
+
+            var definitionParser = new PropertiesDefinitionLineParser(observer.Object);
+            definitionParser.TryParse(@"BA_DEF_ EV_ ""Flag"" INT 0 1;", builder, nextLineProvider.Object);
+
+            var parser = new PropertiesLineParser(observer.Object);
+            parser.TryParse(@"BA_ ""Flag"" EV_ Speed 1;", builder, nextLineProvider.Object);
+        }
+
+        [Test]
         public void DuplicateCustomPropertyErrorIsObserved()
         {
             var propertyName = "attributeName";

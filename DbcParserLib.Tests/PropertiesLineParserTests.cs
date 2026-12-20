@@ -455,6 +455,40 @@ namespace DbcParserLib.Tests
         }
 
         [Test]
+        public void EnvironmentVariableAttributeOverridesDefaultOnlyForTargetVariable()
+        {
+            var dbc = Parser.Parse(@"
+BU_: ECU
+EV_ Speed: 0 [0|255] """" 0 1 DUMMY_NODE_VECTOR0 ECU;
+EV_ Torque: 0 [0|255] """" 0 2 DUMMY_NODE_VECTOR0 ECU;
+BA_DEF_ EV_ ""Flag"" INT 0 1;
+BA_DEF_DEF_ ""Flag"" 0;
+BA_ ""Flag"" EV_ Speed 1;");
+
+            var speed = dbc.EnvironmentVariables.Single(v => v.Name == "Speed");
+            var torque = dbc.EnvironmentVariables.Single(v => v.Name == "Torque");
+            Assert.Multiple(() =>
+            {
+                Assert.That(speed.CustomProperties["Flag"].IntegerCustomProperty.Value, Is.EqualTo(1));
+                Assert.That(torque.CustomProperties["Flag"].IntegerCustomProperty.Value, Is.EqualTo(0));
+            });
+        }
+
+        [Test]
+        public void EnvironmentVariableAttributeAndNodeAttributeUseSeparateTargets()
+        {
+            var builder = m_repository.Create<IDbcBuilder>();
+            var nextLineProvider = m_repository.Create<INextLineProvider>();
+            var parser = new PropertiesLineParser(new SilentFailureObserver());
+
+            builder.Setup(b => b.AddNodeCustomProperty("Label", "ECU", "Control unit", false));
+            builder.Setup(b => b.AddEnvironmentVariableCustomProperty("Label", "Speed", "Vehicle speed", false));
+
+            parser.TryParse(@"BA_ ""Label"" BU_ ECU ""Control unit"";", builder.Object, nextLineProvider.Object);
+            parser.TryParse(@"BA_ ""Label"" EV_ Speed ""Vehicle speed"";", builder.Object, nextLineProvider.Object);
+        }
+
+        [Test]
         public void NodeCustomPropertyIsParsedTest()
         {
             var builder = new DbcBuilder(new SilentFailureObserver());
